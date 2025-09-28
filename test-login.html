@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TEST LOGIN</title>
+</head>
+<body>
+    <h1>TEST BRUTAL</h1>
+    <input type="text" id="user" value="GUYVAUDO">
+    <input type="password" id="pass" value="hmusicienne">
+    <button onclick="testLogin()">CLICK ME</button>
+    
+    <script>
+        function testLogin() {
+            alert('BUTTON CLICKED!');
+            console.log('BUTTON CLICKED!');
+            
+            const user = document.getElementById('user').value;
+            const pass = document.getElementById('pass').value;
+            
+            console.log('User:', user, 'Pass:', pass);
+            
+            if (user === 'GUYVAUDO' && pass === 'hmusicienne') {
+                alert('CREDENTIALS OK - REDIRECTING');
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'index.html';
+            } else {
+                alert('WRONG CREDENTIALS');
+            }
+        }
+        
+        console.log('TEST PAGE LOADED');
+    </script>
+</body>
+</html>

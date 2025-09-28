@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <style>
+      .shell-outer { fill: #1e293b; stroke: #0f172a; stroke-width: 4; }
+      .shell-inner { fill: #14b8a6; stroke: #0d9488; stroke-width: 2; }
+      .shell-accent { fill: #0891b2; }
+      .musician { fill: #ffffff; }
+      .violin { fill: #1e293b; }
+      .bow { fill: #4b5563; }
+      .strings { stroke: #374151; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+  
+  <!-- Coquille extérieure -->
+  <path class="shell-outer" d="M400 150 C300 160, 200 220, 150 320 C120 380, 130 450, 160 510 C200 580, 280 630, 360 650 C400 660, 440 660, 480 650 C560 630, 640 580, 680 510 C710 450, 720 380, 690 320 C640 220, 540 160, 400 150 Z"/>
+  
+  <!-- Détails de la coquille -->
+  <path class="shell-outer" d="M180 340 C160 360, 150 390, 160 420 C170 450, 190 470, 220 480"/>
+  <path class="shell-outer" d="M620 340 C640 360, 650 390, 640 420 C630 450, 610 470, 580 480"/>
+  <path class="shell-outer" d="M400 180 C350 190, 300 210, 260 240"/>
+  <path class="shell-outer" d="M400 180 C450 190, 500 210, 540 240"/>
+  
+  <!-- Intérieur de la coquille -->
+  <ellipse class="shell-inner" cx="400" cy="400" rx="220" ry="180"/>
+  
+  <!-- Reflets nacrés -->
+  <ellipse class="shell-accent" cx="320" cy="320" rx="80" ry="40" opacity="0.6"/>
+  <ellipse class="shell-accent" cx="480" cy="380" rx="60" ry="30" opacity="0.4"/>
+  
+  <!-- Musicienne -->
+  <g class="musician">
+    <!-- Corps -->
+    <ellipse cx="400" cy="480" rx="45" ry="80"/>
+    
+    <!-- Tête -->
+    <circle cx="400" cy="360" r="35"/>
+    
+    <!-- Cheveux -->
+    <path d="M370 340 C380 320, 420 320, 430 340 C425 330, 405 325, 400 325 C395 325, 375 330, 370 340"/>
+    
+    <!-- Bras gauche -->
+    <ellipse cx="360" cy="420" rx="15" ry="40" transform="rotate(-30 360 420)"/>
+    
+    <!-- Bras droit -->
+    <ellipse cx="440" cy="420" rx="15" ry="40" transform="rotate(45 440 420)"/>
+  </g>
+  
+  <!-- Violon -->
+  <g class="violin">
+    <!-- Corps du violon -->
+    <ellipse cx="420" cy="380" rx="25" ry="40"/>
+    <ellipse cx="420" cy="350" rx="15" ry="20"/>
+    <ellipse cx="420" cy="410" rx="15" ry="20"/>
+    
+    <!-- Manche -->
+    <rect x="415" y="320" width="10" height="60"/>
+    
+    <!-- Cordes -->
+    <g class="strings">
+      <line x1="418" y1="325" x2="418" y2="425"/>
+      <line x1="420" y1="325" x2="420" y2="425"/>
+      <line x1="422" y1="325" x2="422" y2="425"/>
+      <line x1="424" y1="325" x2="424" y2="425"/>
+    </g>
+    
+    <!-- Chevilles -->
+    <circle cx="412" cy="322" r="3"/>
+    <circle cx="428" cy="322" r="3"/>
+  </g>
+  
+  <!-- Archet -->
+  <rect class="bow" x="460" y="360" width="40" height="3" transform="rotate(30 460 360)"/>
+  
+  <!-- Notes de musique -->
+  <g fill="#14b8a6" opacity="0.7">
+    <circle cx="280" cy="280" r="8"/>
+    <rect x="284" y="260" width="2" height="25"/>
+    
+    <circle cx="520" cy="300" r="6"/>
+    <rect x="523" y="285" width="2" height="20"/>
+    
+    <circle cx="300" cy="520" r="7"/>
+    <rect x="303" y="505" width="2" height="22"/>
+  </g>
+</svg>

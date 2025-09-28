@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Huître Musicienne - Liste de Courses</title>
+    <link rel="stylesheet" href="styles.css?v=1727292975">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        /* Application cachée par défaut - auth requise */
+        .container { display: none; visibility: hidden; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-section">
+            <div class="buttons-container">
+                <button id="shoppingListBtn" class="shopping-list-btn" onclick="openShoppingList()">
+                    🛒 Ma Liste (<span id="listItemCount">0</span>)
+                </button>
+                <button id="logoutBtn" class="logout-btn" onclick="logout()">
+                    🚪 Déconnexion
+                </button>
+            </div>
+            <h1 class="main-title">L'HUÎTRE MUSICIENNE</h1>
+            <h2 class="subtitle">Liste de Courses - Accès Privé</h2>
+            
+            <!-- Barre de progression déplacée en haut -->
+            <div class="progress-section">
+                <div class="progress">
+                    <div class="progress-text">
+                        <span id="progress-count">0</span> / <span id="total-count">0</span> articles sélectionnés
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <button class="confirm-list-btn" id="confirmListBtn" style="display: none;" onclick="confirmShoppingList()">
+                    ✅ Confirmer la liste de courses
+                </button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🍋</span>
+                    <span>FRUITS & LÉGUMES</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Citrons" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Citrons</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Échalotes" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Échalotes</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Oignons" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Oignons</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🧈</span>
+                    <span>FRAIS</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Beurre doux" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Beurre doux</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Beurre demi-sel" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Beurre demi-sel</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Crème fraîche" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Crème fraîche</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🥚</span>
+                    <span>ŒUFS</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Œufs" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Œufs</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">❄️</span>
+                    <span>SURGELÉS</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Moules décortiquées" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Moules décortiquées</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">📦</span>
+                    <span>ÉPICERIE</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Sauce beignets" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Sauce beignets</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Ail semoule" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Ail semoule</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Persil" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Persil</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Huile d'olive (5L)" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Huile d'olive (5L)</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Huile tournesol (10L)" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Huile tournesol (10L)</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Citron vert liquide" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Citron vert liquide</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🥤</span>
+                    <span>BOISSONS</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Eau" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Eau</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Sirop (fraise/citron)" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Sirop (fraise/citron)</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Bières" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Bières</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Coca" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Coca</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🍞</span>
+                    <span>DIVERS</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Chapelure" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Chapelure</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Serviettes" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Serviettes</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🧼</span>
+                    <span>PRODUITS MÉNAGERS</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Paic citron" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Paic citron</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Savel" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Savel</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Produit toilette" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Produit toilette</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Papier toilette" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Papier toilette</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Sopalin" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Sopalin</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🍷</span>
+                    <span>VINS & CREVETTES</span>
+                </div>
+                <div class="items-grid">
+                    <div class="item" data-item="Vins" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Vins</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="item" data-item="Crevettes" onclick="toggleItem(this)">
+                        <div class="checkbox"></div>
+                        <span class="item-name">Crevettes</span>
+                        <select class="quantity-select" onchange="handleQuantityChange(this, event)" onclick="stopEventPropagation(event)" style="display: none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ancienne section de progression supprimée - maintenant en haut -->
+        </div>
+        
+        <div class="footer">
+            "La musique des saveurs commence par les bons ingrédients"
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="runtime-config.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

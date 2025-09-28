@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Huître Musicienne - Connexion</title>
+    <link rel="stylesheet" href="styles.css?v=1">
+    <style>
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: hsl(210 40% 98%);
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.1);
+            border: 1px solid hsl(214.3 31.8% 91.4%);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(20, 184, 166, 0.2);
+        }
+        
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: hsl(221 83% 53%);
+            margin-bottom: 10px;
+        }
+        
+        .login-subtitle {
+            color: hsl(215.4 16.3% 46.9%);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: hsl(222.2 84% 4.9%);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid hsl(214.3 31.8% 91.4%);
+            border-radius: 0.5rem;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(20, 184, 166, 0.6);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: hsl(221 83% 53%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.1);
+            filter: drop-shadow(0 0 2em rgba(20, 184, 166, 0.6));
+        }
+        
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 10px;
+            border-radius: 0.5rem;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Coquille d'huître - partie inférieure -->
+                    <path d="M200 350 Q120 340 80 290 Q50 250 60 200 Q70 150 100 120 Q140 90 200 85 Q260 90 300 120 Q330 150 340 200 Q350 250 320 290 Q280 340 200 350 Z" 
+                          fill="#14b8a6" stroke="#0d4d4d" stroke-width="3"/>
+                    
+                    <!-- Coquille d'huître - partie supérieure -->
+                    <path d="M200 85 Q160 80 130 100 Q100 125 95 160 Q90 195 110 225 Q130 255 160 270 Q190 280 200 275 Q210 280 240 270 Q270 255 290 225 Q310 195 305 160 Q300 125 270 100 Q240 80 200 85 Z" 
+                          fill="#14b8a6" stroke="#0d4d4d" stroke-width="3"/>
+                    
+                    <!-- Bords nacrés de la coquille -->
+                    <path d="M200 90 Q170 85 150 105 Q130 130 135 160 Q140 190 155 210 Q170 225 190 235 Q200 240 200 275 Q200 240 210 235 Q230 225 245 210 Q260 190 265 160 Q270 130 250 105 Q230 85 200 90 Z" 
+                          fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+                    
+                    <!-- Intérieur nacré -->
+                    <ellipse cx="200" cy="200" rx="80" ry="60" fill="rgba(255,255,255,0.9)" opacity="0.8"/>
+                    
+                    <!-- Musicienne - Corps -->
+                    <ellipse cx="200" cy="220" rx="25" ry="35" fill="white"/>
+                    
+                    <!-- Musicienne - Tête -->
+                    <circle cx="200" cy="180" r="18" fill="white"/>
+                    
+                    <!-- Musicienne - Cheveux -->
+                    <path d="M185 170 Q190 160 200 165 Q210 160 215 170 Q210 175 200 175 Q190 175 185 170 Z" fill="white"/>
+                    
+                    <!-- Musicienne - Bras gauche -->
+                    <ellipse cx="175" cy="205" rx="8" ry="20" fill="white" transform="rotate(-20 175 205)"/>
+                    
+                    <!-- Musicienne - Bras droit -->
+                    <ellipse cx="225" cy="210" rx="6" ry="22" fill="white" transform="rotate(30 225 210)"/>
+                    
+                    <!-- Violon -->
+                    <ellipse cx="165" cy="195" rx="12" ry="8" fill="#0d4d4d" transform="rotate(-15 165 195)"/>
+                    <rect x="160" y="190" width="3" height="18" fill="#8B4513" transform="rotate(-15 160 190)"/>
+                    
+                    <!-- Archet -->
+                    <line x1="230" y1="200" x2="250" y2="220" stroke="#0d4d4d" stroke-width="2"/>
+                    <line x1="232" y1="202" x2="252" y2="222" stroke="#D4AF37" stroke-width="1"/>
+                    
+                    <!-- Notes de musique -->
+                    <g fill="#14b8a6" opacity="0.6">
+                        <circle cx="280" cy="160" r="4"/>
+                        <rect x="284" y="150" width="1.5" height="15"/>
+                        <path d="M285.5 150 Q290 148 292 150 Q290 152 285.5 152 Z"/>
+                        
+                        <circle cx="300" cy="140" r="3"/>
+                        <rect x="303" y="132" width="1" height="12"/>
+                        
+                        <circle cx="320" cy="170" r="3.5"/>
+                        <rect x="323.5" y="160" width="1.5" height="14"/>
+                    </g>
+                    
+                    <!-- Ombres et reflets -->
+                    <ellipse cx="200" cy="320" rx="60" ry="15" fill="rgba(20,184,166,0.2)"/>
+                </svg>
+            </div>
+            
+            <h1 class="login-title">L'HUÎTRE MUSICIENNE</h1>
+            <p class="login-subtitle">Liste de Courses - Accès Privé</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username" class="form-label">Identifiant :</label>
+                    <input type="text" id="username" name="username" class="form-input" value="GUYVAUDO" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Mot de passe :</label>
+                    <input type="password" id="password" name="password" class="form-input" value="chichoua" required>
+                </div>
+                
+                <button type="button" class="login-btn" onclick="directLogin()">Se connecter</button>
+                
+                <div id="errorMessage" class="error-message">
+                    Identifiant ou mot de passe incorrect
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="runtime-config.js"></script>
+    <script src="config.js"></script>
+    <script>
+        async function directLogin() {
+            console.log('🚀 Login attempt');
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const isLocalHost = location.host.startsWith('localhost') || location.host.startsWith('127.0.0.1');
+
+            // Try Supabase password login if possible
+            try {
+                if (window.supabase && CONFIG?.SUPABASE_URL && CONFIG?.SUPABASE_ANON_KEY) {
+                    const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+                    const { data, error } = await sb.auth.signInWithPassword({ email: username, password });
+                    if (!error && data?.user) {
+                        console.log('✅ Supabase login OK:', data.user.email);
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('currentUser', data.user.email);
+                        window.location.href = './index.html';
+                        return;
+                    } else {
+                        console.warn('⚠️ Supabase login failed:', error?.message);
+                        if (!isLocalHost || CONFIG.REQUIRE_LOGIN) {
+                            document.getElementById('errorMessage').style.display = 'block';
+                            return;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Supabase login error:', e);
+                if (!isLocalHost || CONFIG.REQUIRE_LOGIN) {
+                    document.getElementById('errorMessage').style.display = 'block';
+                    return;
+                }
+            }
+
+            // Local fallback (dev only)
+            if (isLocalHost && !CONFIG.REQUIRE_LOGIN && username === 'GUYVAUDO' && password === 'chichoua') {
+                console.log('✅ Dev fallback login');
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', username);
+                window.location.href = './index.html';
+            } else {
+                console.log('❌ Wrong credentials');
+                document.getElementById('errorMessage').style.display = 'block';
+            }
+        }
+
+        console.log('🔧 Login page loaded');
+    </script>
+</body>
+</html>

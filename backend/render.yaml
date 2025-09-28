@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: huitre-musicienne-backend
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    autoDeploy: true
+    healthCheckPath: /health
+    # Set these in the Render dashboard after creating the service
+    # Environment Variables (add via Render UI):
+    # - SUPABASE_URL
+    # - SUPABASE_SERVICE_KEY
+    # - SUPABASE_ANON_KEY
+    # - PORT (Render sets this automatically; server.js uses process.env.PORT)
