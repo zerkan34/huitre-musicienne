@@ -10,6 +10,20 @@
         /* Application cachée par défaut - auth requise */
         .container { display: none; visibility: hidden; }
     </style>
+    <script>
+        (function() {
+            try {
+                var path = (window.location.pathname || '').toLowerCase();
+                var isLoggedIn = (localStorage.getItem('isLoggedIn') === 'true') && !!localStorage.getItem('currentUser');
+                // If landing on root or index and not logged in, go to login
+                if ((path === '/' || path.endsWith('/index.html') || path === '/index.html') && !isLoggedIn) {
+                    window.location.replace('login.html');
+                }
+            } catch (e) {
+                // no-op
+            }
+        })();
+    </script>
 </head>
 <body>
     <div class="container">

@@ -15,7 +15,6 @@ POST /lists/:id/confirm -> confirm list (mark confirmed_by, confirmed_at)
 GET /lists/:id/pdf -> generate a simple PDF (HTML->PDF)
 
 To run:
-- Create a Supabase project, run the provided SQL migration (db/schema.sql)
 - Fill .env with SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
 - npm install
 - node server.js
@@ -24,8 +23,6 @@ To run:
 import express from 'express';
 import bodyParser from 'body-parser';
 import { createClient } from '@supabase/supabase-js';
-import jwt from 'jsonwebtoken';
-import puppeteer from 'puppeteer';
 import cors from 'cors';
 import dotenv from 'dotenv';
 
@@ -253,7 +250,15 @@ app.post('/lists/:id/confirm', authMiddleware, async (req, res) => {
 app.get('/lists/:id/pdf', authMiddleware, async (req, res) => {
     const listId = req.params.id;
     const user_id = req.user.id;
-    
+    // PDF generation is disabled by default on Render to avoid Chromium download during build.
+    // Enable by setting environment variable ENABLE_PDF=true and ensuring Puppeteer/Chromium is available.
+    if (process.env.ENABLE_PDF !== 'true') {
+        return res.status(501).json({
+            error: 'PDF generation disabled',
+            hint: 'Set ENABLE_PDF=true in environment and deploy with Puppeteer/Chromium support to enable this endpoint.'
+        });
+    }
+
     try {
         // Get list info
         const { data: list, error: listError } = await supabaseAdmin
@@ -341,7 +346,8 @@ app.get('/lists/:id/pdf', authMiddleware, async (req, res) => {
         </html>
         `;
         
-        // Generate PDF using Puppeteer
+        // Generate PDF using Puppeteer (dynamic import)
+        const { default: puppeteer } = await import('puppeteer');
         const browser = await puppeteer.launch({
             args: ['--no-sandbox', '--disable-setuid-sandbox']
         });

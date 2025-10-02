@@ -57,10 +57,15 @@ document.addEventListener('DOMContentLoaded', async function() {
         const isLocalHost = host.startsWith('localhost') || host.startsWith('127.0.0.1');
         const onIndex = path === '/' || path.toLowerCase().endsWith('/index.html') || path.toLowerCase().endsWith('index.html');
 
-        // En production (non-localhost), forcer le login si configuré
-        if (!isLocalHost && CONFIG.AUTO_REQUIRE_LOGIN_IN_PROD) {
-            CONFIG.REQUIRE_LOGIN = true;
-            console.log('🔒 Production detected → REQUIRE_LOGIN=true');
+        // En production (non-localhost), forcer le login si configuré, sauf override explicite
+        if (!isLocalHost) {
+            const autoFlag = typeof CONFIG.AUTO_REQUIRE_LOGIN_IN_PROD === 'boolean' ? CONFIG.AUTO_REQUIRE_LOGIN_IN_PROD : true;
+            if (autoFlag && CONFIG.REQUIRE_LOGIN !== false) {
+                CONFIG.REQUIRE_LOGIN = true;
+                console.log('🔒 Production detected → REQUIRE_LOGIN=true');
+            } else {
+                console.log('🔓 Production override: REQUIRE_LOGIN remains', CONFIG.REQUIRE_LOGIN);
+            }
         }
         if (isLocalHost && onIndex && CONFIG.REQUIRE_LOGIN === false) {
             console.log('🟢 DEV BYPASS ACTIVE (localhost + REQUIRE_LOGIN=false): showing app');

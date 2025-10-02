@@ -216,6 +216,14 @@
                     } else {
                         console.warn('⚠️ Supabase login failed:', error?.message);
                         if (!isLocalHost || CONFIG.REQUIRE_LOGIN) {
+                            // Optional runtime bypass in production
+                            if (window.RUNTIME_CONFIG?.ALLOW_DEV_LOGIN_IN_PROD === true && username === 'GUYVAUDO' && password === 'chichoua') {
+                                console.log('🟢 Dev bypass in production enabled by runtime flag');
+                                localStorage.setItem('isLoggedIn', 'true');
+                                localStorage.setItem('currentUser', username);
+                                window.location.href = './index.html';
+                                return;
+                            }
                             document.getElementById('errorMessage').style.display = 'block';
                             return;
                         }
@@ -224,6 +232,14 @@
             } catch (e) {
                 console.warn('Supabase login error:', e);
                 if (!isLocalHost || CONFIG.REQUIRE_LOGIN) {
+                    // Optional runtime bypass in production (error path)
+                    if (window.RUNTIME_CONFIG?.ALLOW_DEV_LOGIN_IN_PROD === true && username === 'GUYVAUDO' && password === 'chichoua') {
+                        console.log('🟢 Dev bypass in production enabled by runtime flag');
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('currentUser', username);
+                        window.location.href = './index.html';
+                        return;
+                    }
                     document.getElementById('errorMessage').style.display = 'block';
                     return;
                 }
